@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Task Manager</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'></text></svg>">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1>My Task Manager</h1>
+            <p class="subtitle">Stay organized, get things done</p>
+        </header>
+
+        <div class="task-input-card">
+            <form id="task-form" class="task-form">
+                <div class="input-row">
+                    <input 
+                        type="text" 
+                        id="task-title" 
+                        class="task-title-input" 
+                        placeholder="What needs to be done?"
+                        autocomplete="off"
+                        required
+                    >
+                </div>
+                <div class="options-row">
+                    <div class="input-group">
+                        <label for="task-due-date">Due Date</label>
+                        <input type="date" id="task-due-date" class="task-date-input">
+                    </div>
+                    <div class="input-group">
+                        <label for="task-priority">Priority</label>
+                        <select id="task-priority" class="task-priority-select">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="add-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        Add Task
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="filter-bar">
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">All</button>
+                <button class="filter-tab" data-filter="active">Active</button>
+                <button class="filter-tab" data-filter="completed">Completed</button>
+            </div>
+            <div class="task-stats">
+                <span id="tasks-remaining">0 tasks remaining</span>
+            </div>
+        </div>
+
+        <div class="task-list-container">
+            <ul id="task-list" class="task-list"></ul>
+            <div id="empty-state" class="empty-state">
+               
+                <p>No tasks yet. Add one above! </p>
+            </div>
+        </div>
+
+        <div class="actions-bar" id="actions-bar" style="display: none;">
+            <button id="clear-completed" class="clear-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                Clear Completed
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
